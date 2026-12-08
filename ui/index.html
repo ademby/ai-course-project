@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Emergency Agent</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--navy:#1b2a49;--coral:#e4572e;--teal:#17bebb;--pale:#eef2f7;--ink:#1d2433;--line:#d5dce6}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#f6f8fb}
+header{background:var(--navy);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:18px}header small{opacity:.7}
+main{padding:16px 22px;display:grid;gap:14px;grid-template-columns:1fr 1fr;max-width:1400px;margin:auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.card h2{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
+.full{grid-column:1/-1}table{border-collapse:collapse;width:100%}th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{background:var(--pale)}
+button{border:0;border-radius:7px;padding:8px 13px;font-weight:600;cursor:pointer;background:var(--navy);color:#fff;margin:0 6px 6px 0}button.ev{background:var(--coral)}button.gh{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.b{display:inline-block;padding:1px 8px;border-radius:99px;color:#fff;font-size:12px;font-weight:600}.Low{background:#76b041}.Medium{background:#e0a100}.High{background:#e4572e}.Critical{background:#a1122b}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:6px;background:var(--pale);border:1px solid var(--line);font-size:12px}.chip.off{background:#fde4e0;border-color:#e4572e;text-decoration:line-through}
+ol{margin:0;padding-left:20px}li{margin:1px 0}code,pre{font-family:Consolas,monospace;font-size:12px}pre{background:#1e2433;color:#e8eef7;padding:10px;border-radius:8px;overflow:auto;max-height:260px;margin:6px 0 0}
+.warn{background:#fff1ef;border-left:4px solid var(--coral);padding:6px 10px;margin:6px 0;border-radius:4px}.ok{color:#2c7a1f;font-weight:600}.tl div{padding:3px 0;border-bottom:1px dashed var(--line);font-size:13px}.tl .event{color:var(--coral)}
+.scroll{max-height:560px;overflow:auto}
+</style></head><body>
+<header><h1>Integrated Emergency Agent <small>- simulation only, not medical advice</small></h1><small>INSAT GL4 · 2026/2027</small></header>
+<main>
+<section class="card full"><h2>Controls</h2>
+<button id="run" onclick="act('/api/run')">▶ Run agent</button>
+<button class="ev" onclick="ev('p4')">New critical patient P4</button>
+<button class="ev" onclick="ev('icu_down')">ICU1 goes down</button>
+<button class="ev" onclick="ev('deteriorate')">P2 deteriorates (3 new measurements)</button>
+<button class="gh" onclick="why()">Why RequiresICU(P1)? (resolution proof)</button>
+<button class="gh" onclick="act('/api/reset')">Reset</button></section>
+<section class="card"><h2>Patients (environment)</h2><div id="patients"></div></section>
+<section class="card"><h2>Resources</h2><div id="res"></div></section>
+<section class="card"><h2>Evidence: ML (snapshot) and DL (trend)</h2><div id="evid" class="scroll"></div></section>
+<section class="card"><h2>Logic: requirements derived by the knowledge base</h2><div id="req"></div></section>
+<section class="card"><h2>Search: allocation chosen by A*</h2><div id="alloc"></div></section>
+<section class="card"><h2>Planning: POP plan and Graphplan layers</h2><div id="plan" class="scroll"></div></section>
+<section class="card full"><h2>Timeline (cycles and events)</h2><div id="tl" class="tl"></div></section>
+<section class="card full" id="whybox" style="display:none"><h2>Resolution proof</h2><pre id="why"></pre></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const badge=l=>`<span class="b ${l}">${l}</span>`;
+async function post(u,d){const r=await fetch(u,{method:'POST',body:JSON.stringify(d||{})});return r.json()}
+async function act(u){render(await post(u))}
+async function ev(n){const s=await post('/api/event',{name:n});if(s.error)alert(s.error);else render(s)}
+async function why(){const r=await post('/api/why',{goal:'RequiresICU(P1)'});$('whybox').style.display='block';$('why').textContent=(r.proved?'PROVED\n':'NOT PROVED\n')+r.trace.join('\n')}
+function render(s){
+ const e=s.env,l=s.last;
+ $('patients').innerHTML='<table><tr><th>ID</th><th>Age</th><th>HR</th><th>SBP</th><th>SpO2</th><th>Temp</th><th>Symptoms</th><th>#meas</th></tr>'+e.patients.map(p=>`<tr><td><b>${p.pid}</b></td><td>${p.age}</td><td>${p.hr}</td><td>${p.sbp}</td><td>${p.spo2}</td><td>${p.temp}</td><td>${p.symptoms.join(', ')||'-'}</td><td>${p.n_meas}</td></tr>`).join('')+'</table>';
+ const chip=(x,n,t)=>`<span class="chip ${x.available?'':'off'}">${n} ${t||''}</span>`;
+ $('res').innerHTML='<b>Doctors</b><br>'+e.doctors.map(d=>chip(d,d.did,d.specialty)).join('')+'<br><b>Beds</b><br>'+e.beds.map(b=>chip(b,b.bid,b.btype)).join('')+'<br><b>Equipment</b><br>'+e.equipment.map(q=>chip(q,q.eid,q.etype)).join('');
+ $('tl').innerHTML=s.timeline.map(t=>`<div class="${t.kind}">${t.text}</div>`).join('')||'<i>No activity yet - press Run agent.</i>';
+ if(!l){['evid','req','alloc','plan'].forEach(i=>$(i).innerHTML='<i>Run the agent to see results.</i>');return}
+ $('evid').innerHTML='<table><tr><th>Patient</th><th>ML</th><th>DL</th></tr>'+Object.entries(l.evidence).map(([p,v])=>`<tr><td><b>${p}</b></td><td>${v.ML?badge(v.ML[0])+' '+v.ML[1].toFixed(2):'-'}</td><td>${v.DL?badge(v.DL[0])+' '+v.DL[1].toFixed(2):'-'}</td></tr>`).join('')+'</table>';
+ $('req').innerHTML='<table><tr><th>Patient</th><th>Level</th><th>Bed</th><th>Specialist</th><th>Equipment</th></tr>'+l.requirements.map(r=>`<tr><td><b>${r.pid}</b></td><td>${badge(r.level)}</td><td>${r.bed}</td><td>${r.specialty}</td><td>${r.equipment||'-'}</td></tr>`).join('')+'</table>';
+ const sr=l.search;
+ $('alloc').innerHTML='<table><tr><th>Patient</th><th>Bed</th><th>Doctor</th><th>Equip.</th></tr>'+l.allocation.map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]||'<i>deferred</i>'}</td><td>${a[2]||'-'}</td><td>${a[3]||'-'}</td></tr>`).join('')+`</table><p>Cost <b>${l.alloc_cost.toFixed(2)}</b> · expanded states: UCS ${sr['UCS'].expanded} · A* ${sr['A*'].expanded} · greedy ${sr['Greedy'].expanded}</p>`+l.violations.map(v=>`<div class="warn">⚠ ${v}</div>`).join('');
+ $('plan').innerHTML=`<div class="${l.plan_valid[0]?'ok':'warn'}">Plan valid: ${l.plan_valid[0]} (STRIPS simulation)</div><b>POP (${l.plan.length} actions)</b><ol>`+l.plan.map(a=>`<li><code>${a}</code></li>`).join('')+'</ol>'+(l.graphplan?'<b>Graphplan (parallel layers)</b><br>'+l.graphplan.map((x,i)=>`<div><b>t${i+1}</b> <code>${x.join(', ')}</code></div>`).join(''):'');
+}
+fetch('/api/state').then(r=>r.json()).then(render);
+</script></body></html>

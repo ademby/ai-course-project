@@ -1,0 +1,176 @@
+{
+ "patients": [
+  {
+   "pid": "P1",
+   "age": 72,
+   "hr": 132,
+   "sbp": 84,
+   "spo2": 87,
+   "temp": 39.0,
+   "rr": 22,
+   "symptoms": [
+    "ChestPain",
+    "ShortnessOfBreath"
+   ],
+   "history": [
+    {
+     "hr": 105,
+     "sbp": 110,
+     "spo2": 95,
+     "rr": 18,
+     "temp": 39.0
+    },
+    {
+     "hr": 112,
+     "sbp": 105,
+     "spo2": 93,
+     "rr": 19,
+     "temp": 39.0
+    },
+    {
+     "hr": 118,
+     "sbp": 98,
+     "spo2": 91,
+     "rr": 20,
+     "temp": 39.0
+    },
+    {
+     "hr": 125,
+     "sbp": 90,
+     "spo2": 89,
+     "rr": 21,
+     "temp": 39.0
+    },
+    {
+     "hr": 132,
+     "sbp": 84,
+     "spo2": 87,
+     "rr": 22,
+     "temp": 39.0
+    }
+   ]
+  },
+  {
+   "pid": "P2",
+   "age": 45,
+   "hr": 104,
+   "sbp": 108,
+   "spo2": 95,
+   "temp": 38.8,
+   "rr": 21,
+   "symptoms": []
+  },
+  {
+   "pid": "P3",
+   "age": 30,
+   "hr": 80,
+   "sbp": 122,
+   "spo2": 98,
+   "temp": 36.9,
+   "rr": 16,
+   "symptoms": [
+    "AbdominalPain"
+   ]
+  }
+ ],
+ "doctors": [
+  {
+   "did": "D1",
+   "specialty": "Cardiology"
+  },
+  {
+   "did": "D2",
+   "specialty": "General"
+  }
+ ],
+ "beds": [
+  {
+   "bid": "ICU1",
+   "btype": "ICU"
+  },
+  {
+   "bid": "ER1",
+   "btype": "ER"
+  },
+  {
+   "bid": "ER2",
+   "btype": "ER"
+  },
+  {
+   "bid": "ROOM1",
+   "btype": "ROOM"
+  }
+ ],
+ "equipment": [
+  {
+   "eid": "O1",
+   "etype": "Oxygen"
+  }
+ ],
+ "events": [
+  {
+   "type": "new_patient",
+   "patient": {
+    "pid": "P4",
+    "age": 64,
+    "hr": 138,
+    "sbp": 80,
+    "spo2": 84,
+    "temp": 37.5,
+    "rr": 29,
+    "symptoms": [
+     "ChestPain",
+     "ShortnessOfBreath"
+    ],
+    "history": [
+     {
+      "hr": 100,
+      "sbp": 110,
+      "spo2": 95,
+      "rr": 19,
+      "temp": 37.5
+     },
+     {
+      "hr": 108,
+      "sbp": 104,
+      "spo2": 93,
+      "rr": 21,
+      "temp": 37.5
+     },
+     {
+      "hr": 116,
+      "sbp": 98,
+      "spo2": 91,
+      "rr": 23,
+      "temp": 37.5
+     },
+     {
+      "hr": 124,
+      "sbp": 92,
+      "spo2": 89,
+      "rr": 25,
+      "temp": 37.5
+     },
+     {
+      "hr": 131,
+      "sbp": 86,
+      "spo2": 87,
+      "rr": 27,
+      "temp": 37.5
+     },
+     {
+      "hr": 138,
+      "sbp": 80,
+      "spo2": 84,
+      "rr": 29,
+      "temp": 37.5
+     }
+    ]
+   }
+  },
+  {
+   "type": "resource_down",
+   "id": "ICU1"
+  }
+ ]
+}

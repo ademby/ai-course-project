@@ -1,0 +1,139 @@
+{
+ "patients": [
+  {
+   "pid": "P1",
+   "age": 72,
+   "hr": 132,
+   "sbp": 84,
+   "spo2": 87,
+   "temp": 39.0,
+   "rr": 22,
+   "symptoms": [
+    "ChestPain",
+    "ShortnessOfBreath"
+   ],
+   "history": [
+    {
+     "hr": 105,
+     "sbp": 110,
+     "spo2": 95,
+     "rr": 18,
+     "temp": 39.0
+    },
+    {
+     "hr": 112,
+     "sbp": 105,
+     "spo2": 93,
+     "rr": 19,
+     "temp": 39.0
+    },
+    {
+     "hr": 118,
+     "sbp": 98,
+     "spo2": 91,
+     "rr": 20,
+     "temp": 39.0
+    },
+    {
+     "hr": 125,
+     "sbp": 90,
+     "spo2": 89,
+     "rr": 21,
+     "temp": 39.0
+    },
+    {
+     "hr": 132,
+     "sbp": 84,
+     "spo2": 87,
+     "rr": 22,
+     "temp": 39.0
+    }
+   ]
+  },
+  {
+   "pid": "P2",
+   "age": 45,
+   "hr": 104,
+   "sbp": 108,
+   "spo2": 95,
+   "temp": 38.8,
+   "rr": 21,
+   "symptoms": []
+  },
+  {
+   "pid": "P3",
+   "age": 30,
+   "hr": 80,
+   "sbp": 122,
+   "spo2": 98,
+   "temp": 36.9,
+   "rr": 16,
+   "symptoms": [
+    "AbdominalPain"
+   ]
+  }
+ ],
+ "doctors": [
+  {
+   "did": "D1",
+   "specialty": "Cardiology"
+  },
+  {
+   "did": "D2",
+   "specialty": "General"
+  }
+ ],
+ "beds": [
+  {
+   "bid": "ICU1",
+   "btype": "ICU"
+  },
+  {
+   "bid": "ER1",
+   "btype": "ER"
+  },
+  {
+   "bid": "ER2",
+   "btype": "ER"
+  },
+  {
+   "bid": "ROOM1",
+   "btype": "ROOM"
+  }
+ ],
+ "equipment": [
+  {
+   "eid": "O1",
+   "etype": "Oxygen"
+  }
+ ],
+ "events": [
+  {
+   "type": "measurement",
+   "pid": "P2",
+   "hr": 118,
+   "sbp": 96,
+   "spo2": 91,
+   "rr": 24,
+   "temp": 39.2
+  },
+  {
+   "type": "measurement",
+   "pid": "P2",
+   "hr": 130,
+   "sbp": 88,
+   "spo2": 88,
+   "rr": 27,
+   "temp": 39.4
+  },
+  {
+   "type": "measurement",
+   "pid": "P2",
+   "hr": 140,
+   "sbp": 80,
+   "spo2": 85,
+   "rr": 30,
+   "temp": 39.6
+  }
+ ]
+}
